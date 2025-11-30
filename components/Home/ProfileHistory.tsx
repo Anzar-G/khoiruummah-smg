@@ -6,20 +6,20 @@ const ProfileHistory: React.FC = () => {
     <section id="tentang" className="py-20 bg-white overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-          
+
           {/* Image Side */}
           <div className="w-full lg:w-1/2 relative">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl z-10">
-              <img 
-                src="https://images.unsplash.com/photo-1606092195730-5d7b9af1ef4d?q=80&w=2000&auto=format&fit=crop" 
-                alt="Gedung dan lingkungan sekolah" 
+              <img
+                src="https://images.unsplash.com/photo-1606092195730-5d7b9af1ef4d?q=80&w=2000&auto=format&fit=crop"
+                alt="Gedung dan lingkungan sekolah"
                 className="w-full h-[400px] lg:h-[500px] object-cover hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent p-8">
                 <p className="text-white font-serif italic text-lg">"Membina generasi Qur'ani di lingkungan yang penuh kasih dan bimbingan."</p>
               </div>
             </div>
-            
+
             {/* Decorative Elements */}
             <div className="absolute -top-10 -left-10 w-40 h-40 bg-secondary-100 rounded-full mix-blend-multiply filter blur-xl opacity-70 z-0" />
             <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-primary-100 rounded-full mix-blend-multiply filter blur-xl opacity-70 z-0" />
@@ -33,15 +33,44 @@ const ProfileHistory: React.FC = () => {
                 Khoiru Ummah Islamic School
               </h3>
             </div>
-            
-            <p className="text-slate-600 text-sm md:text-[15px] leading-relaxed">
-              Khoiru Ummah Semarang adalah lembaga pendidikan Islam yang memadukan sekolah formal dengan pembinaan kepesantrenan. 
-              Sejak berdiri pada tahun <span className="font-semibold">2012</span>, fokus utamanya adalah melahirkan generasi penghafal Al-Qur'an yang kuat dalam akhlak, kokoh dalam aqidah, dan siap bersaing secara akademik.
-            </p>
-            <p className="text-slate-600 text-sm md:text-[15px] leading-relaxed">
-              Di bawah naungan <span className="font-semibold">Yayasan Pendidikan Islam Khoiru Ummah Semarang</span>, lembaga ini menaungi jenjang SD Tahfidz hingga Pondok Putri SMP/SMA. 
-              Kurikulum dirancang untuk menyeimbangkan tahfidz, pelajaran umum, serta pembinaan karakter sehari-hari, dengan pendampingan guru dan ustadzah yang dekat dengan santri.
-            </p>
+
+            <div className="space-y-4">
+              <div className="flex items-start gap-3">
+                <div className="mt-1 p-2 bg-primary-50 rounded-lg text-primary-600">
+                  <ShieldCheck size={18} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-slate-900 text-sm md:text-[15px]">Berdiri Sejak 2012</h4>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    Melahirkan generasi penghafal Al-Qur'an yang kuat dalam akhlak, kokoh dalam aqidah, dan siap bersaing secara akademik.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <div className="mt-1 p-2 bg-primary-50 rounded-lg text-primary-600">
+                  <Users size={18} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-slate-900 text-sm md:text-[15px]">Pendidikan Terintegrasi</h4>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    Memadukan sekolah formal dengan kepesantrenan, menaungi jenjang SD Tahfidz hingga Pondok Putri SMP/SMA.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <div className="mt-1 p-2 bg-primary-50 rounded-lg text-primary-600">
+                  <ShieldCheck size={18} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-slate-900 text-sm md:text-[15px]">Kurikulum Seimbang</h4>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    Menyeimbangkan tahfidz, pelajaran umum, serta pembinaan karakter dengan pendampingan intensif.
+                  </p>
+                </div>
+              </div>
+            </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2">
               <div className="flex flex-col gap-2 bg-slate-50 border border-slate-200 rounded-2xl p-4">

@@ -23,7 +23,9 @@ import NewsPage from './components/News/NewsPage';
 import Extracurricular from './components/Activities/Extracurricular';
 import Contact from './components/Contact/Contact';
 import PSB from './components/Admission/PSB';
+import Biaya from './components/Admission/Biaya';
 import Footer from './components/Layout/Footer';
+import FloatingCTA from './components/Layout/FloatingCTA';
 import { Sidebar, SidebarBody, SidebarLink } from './components/ui/sidebar';
 import {
   LayoutDashboard,
@@ -34,6 +36,7 @@ import {
   Trophy,
   Phone,
   MessageCircle,
+  Wallet,
 } from 'lucide-react';
 import { cn } from './lib/utils';
 import { motion } from 'framer-motion';
@@ -47,12 +50,13 @@ type PageState =
   | 'news'
   | 'testimonials'
   | 'contact'
-  | 'psb';
+  | 'psb'
+  | 'biaya';
 
 const App: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [activePage, setActivePage] = useState<PageState>('home');
-  
+
   const links = [
     {
       id: 'home',
@@ -103,6 +107,14 @@ const App: React.FC = () => {
       ),
     },
     {
+      id: 'biaya',
+      label: "Biaya Pendidikan",
+      href: "#",
+      icon: (
+        <Wallet className="text-neutral-700 dark:text-neutral-200 h-5 w-5 flex-shrink-0" />
+      ),
+    },
+    {
       id: 'extracurricular',
       label: "Ekstrakurikuler",
       href: "#",
@@ -133,7 +145,7 @@ const App: React.FC = () => {
     <div
       className={cn(
         "rounded-md flex flex-col md:flex-row bg-slate-50 dark:bg-neutral-800 w-full flex-1 max-w-full mx-auto border-neutral-200 dark:border-neutral-700 overflow-hidden",
-        "h-screen" 
+        "h-screen"
       )}
     >
       <Sidebar open={open} setOpen={setOpen}>
@@ -142,8 +154,8 @@ const App: React.FC = () => {
             {open ? <Logo /> : <LogoIcon />}
             <div className="mt-8 flex flex-col gap-2">
               {links.map((link, idx) => (
-                <SidebarLink 
-                  key={idx} 
+                <SidebarLink
+                  key={idx}
                   link={{
                     label: link.label,
                     href: link.href,
@@ -159,7 +171,7 @@ const App: React.FC = () => {
             </div>
           </div>
           <div>
-             <SidebarLink
+            <SidebarLink
               link={{
                 label: "Pendaftaran (PSB)",
                 href: "#psb",
@@ -178,18 +190,18 @@ const App: React.FC = () => {
           </div>
         </SidebarBody>
       </Sidebar>
-      
+
       {/* Content Wrapper */}
       <div className="flex flex-1 flex-col h-full relative overflow-hidden bg-slate-50">
-        
+
         {/* Scrollable Container */}
-        <div 
+        <div
           id="main-scroll-container"
           className="flex-1 overflow-y-auto overflow-x-hidden w-full"
         >
           {/* Inner Layout for Sticky Footer */}
           <div className="min-h-full flex flex-col pt-14 md:pt-0"> {/* pt-14 provides space for mobile sidebar header */}
-            
+
             <main className="flex-1 w-full">
               {activePage === 'home' && (
                 <motion.div
@@ -203,28 +215,29 @@ const App: React.FC = () => {
                   {/* 2. Sekilas angka & pencapaian */}
                   <Stats />
 
-                  {/* 3–4. Visi Misi + Profil (sementara masih memakai ProfileHistory sebagai profil singkat) */}
-                  <VisionMission />
-                  <ProfileHistory />
-
-                  {/* 5. Kenapa Memilih + Keunggulan utama */}
-                  <Features />
-                  <KeyAdvantages />
-
-                  {/* 6–7. Program unggulan & fasilitas ringkas */}
+                  {/* 3. Program Unggulan */}
                   <ProgramUnggulan onViewPrograms={() => handlePageChange('curriculum')} />
+
+                  {/* 4. Fasilitas */}
                   <FasilitasLingkungan onViewFacilities={() => handlePageChange('gallery')} />
 
-                  {/* 8–9. Galeri/Prestasi & berita terbaru */}
-                  <PrestasiGallery onViewGallery={() => handlePageChange('gallery')} />
+                  {/* 5. Berita Terbaru */}
                   <NewsArticles onViewAllNews={() => handlePageChange('news')} />
 
-                  {/* 10. Testimoni singkat */}
-                  <Testimonials onViewAllTestimonials={() => handlePageChange('testimonials')} />
-
-                  {/* 11–12. FAQ ringkas & CTA PSB */}
-                  <FAQSection />
+                  {/* 6. CTA Penutup */}
                   <FinalCTA onOpenPSB={() => handlePageChange('psb')} />
+
+                  {/* Components from previous design (hidden for now to match new layout) */}
+                  {/* <VisionMission /> */}
+                  {/* <ProfileHistory /> */}
+                  {/* <Features /> */}
+                  {/* <KeyAdvantages /> */}
+                  {/* <MetodePembelajaran /> */}
+                  {/* <JadwalHarian /> */}
+                  {/* <PrestasiGallery onViewGallery={() => handlePageChange('gallery')} /> */}
+                  {/* <Testimonials onViewAllTestimonials={() => handlePageChange('testimonials')} /> */}
+                  {/* <FAQSection /> */}
+                  {/* <Activities3D /> */}
                 </motion.div>
               )}
 
@@ -307,10 +320,21 @@ const App: React.FC = () => {
                   <PSB />
                 </motion.div>
               )}
+
+              {activePage === 'biaya' && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <Biaya />
+                </motion.div>
+              )}
             </main>
 
             <Footer />
-            
+            <FloatingCTA onRegisterClick={() => handlePageChange('psb')} />
+
           </div>
         </div>
       </div>
@@ -325,7 +349,7 @@ export const Logo = () => {
       className="font-normal flex space-x-2 items-center text-sm text-black py-1 relative z-20"
     >
       <div className="p-1 bg-primary-600 rounded-md flex-shrink-0">
-          <GraduationCap className="text-white h-5 w-5" />
+        <GraduationCap className="text-white h-5 w-5" />
       </div>
       <motion.span
         initial={{ opacity: 0 }}
@@ -345,7 +369,7 @@ export const LogoIcon = () => {
       className="font-normal flex space-x-2 items-center text-sm text-black py-1 relative z-20"
     >
       <div className="p-1 bg-primary-600 rounded-md flex-shrink-0">
-          <GraduationCap className="text-white h-5 w-5" />
+        <GraduationCap className="text-white h-5 w-5" />
       </div>
     </a>
   );

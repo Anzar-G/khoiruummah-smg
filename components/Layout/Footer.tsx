@@ -3,73 +3,71 @@ import { Facebook, Instagram, Youtube, Phone, Mail, MapPin, GraduationCap } from
 
 const Footer: React.FC = () => {
   return (
-    <footer id="footer" className="bg-slate-900 text-slate-300">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <footer className="bg-zinc-900 dark:bg-black text-zinc-300 font-body">
+      <div className="container mx-auto px-4 sm:px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-          
-          {/* Brand & Tagline */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2 text-white mb-4">
-              <div className="p-1.5 bg-primary-600 rounded-md">
-                <GraduationCap size={24} />
+          {/* Brand */}
+          <div>
+            <div className="flex items-center gap-3">
+              <div className="p-1.5 bg-primary-light rounded-md">
+                <GraduationCap className="h-6 w-6 text-primary-dark" />
               </div>
-              <span className="font-serif font-bold text-xl">Khoiru Ummah Semarang</span>
+              <span className="font-display font-bold text-xl text-white">Khoiru Ummah</span>
             </div>
-            <p className="text-sm leading-relaxed text-slate-400">
+            <p className="mt-4 text-zinc-400 leading-relaxed">
               Mendidik generasi Qur'ani yang cerdas, berakhlak mulia, dan siap berkontribusi untuk umat dan bangsa.
             </p>
-            <div className="flex space-x-4 pt-2">
-              <a href="#" className="hover:text-primary-400 transition-colors"><Instagram size={20} /></a>
-              <a href="#" className="hover:text-primary-400 transition-colors"><Facebook size={20} /></a>
-              <a href="#" className="hover:text-primary-400 transition-colors"><Youtube size={20} /></a>
+            <div className="mt-6 flex gap-4">
+              <a href="#" className="text-zinc-400 hover:text-white transition-colors"><Instagram size={24} /></a>
+              <a href="#" className="text-zinc-400 hover:text-white transition-colors"><Facebook size={24} /></a>
+              <a href="#" className="text-zinc-400 hover:text-white transition-colors"><Youtube size={24} /></a>
             </div>
           </div>
 
           {/* Jenjang */}
           <div>
-            <h4 className="text-white font-bold mb-6">Jenjang Pendidikan</h4>
-            <ul className="space-y-3 text-sm">
-              <li><a href="#" className="hover:text-primary-400 transition-colors">SD Tahfidz (Fullday)</a></li>
-              <li><a href="#" className="hover:text-primary-400 transition-colors">SMP Boarding School Putri</a></li>
-              <li><a href="#" className="hover:text-primary-400 transition-colors">SMA Boarding School Putri</a></li>
-              <li><a href="#" className="hover:text-primary-400 transition-colors">Program Takhassus</a></li>
+            <h3 className="font-semibold text-white mb-4 font-display">Jenjang Pendidikan</h3>
+            <ul className="space-y-3">
+              <li><a className="text-zinc-400 hover:text-white transition-colors" href="#">SD Tahfidz</a></li>
+              <li><a className="text-zinc-400 hover:text-white transition-colors" href="#">SMP Boarding School</a></li>
+              <li><a className="text-zinc-400 hover:text-white transition-colors" href="#">SMA Pondok Putri</a></li>
+              <li><a className="text-zinc-400 hover:text-white transition-colors" href="#">Program Takhassus</a></li>
             </ul>
           </div>
 
-          {/* Quick Links */}
+          {/* Tautan Cepat */}
           <div>
-            <h4 className="text-white font-bold mb-6">Tautan Cepat</h4>
-            <ul className="space-y-3 text-sm">
-              <li><a href="#psb" className="hover:text-primary-400 transition-colors">Pendaftaran (PSB)</a></li>
-              <li><a href="#" className="hover:text-primary-400 transition-colors">Kalender Akademik</a></li>
-              <li><a href="#" className="hover:text-primary-400 transition-colors">Prestasi Santri</a></li>
-              <li><a href="#" className="hover:text-primary-400 transition-colors">Lowongan Karir</a></li>
+            <h3 className="font-semibold text-white mb-4 font-display">Tautan Cepat</h3>
+            <ul className="space-y-3">
+              <li><a className="text-zinc-400 hover:text-white transition-colors" href="#psb">Pendaftaran (PSB)</a></li>
+              <li><a className="text-zinc-400 hover:text-white transition-colors" href="#">Kalender Akademik</a></li>
+              <li><a className="text-zinc-400 hover:text-white transition-colors" href="#">Prestasi Santri</a></li>
+              <li><a className="text-zinc-400 hover:text-white transition-colors" href="#">Lowongan Karir</a></li>
             </ul>
           </div>
 
-          {/* Contact */}
+          {/* Hubungi Kami */}
           <div>
-            <h4 className="text-white font-bold mb-6">Hubungi Kami</h4>
-            <ul className="space-y-4 text-sm">
+            <h3 className="font-semibold text-white mb-4 font-display">Hubungi Kami</h3>
+            <ul className="space-y-3">
               <li className="flex items-start gap-3">
-                <MapPin size={18} className="text-primary-500 mt-0.5 flex-shrink-0" />
-                <span>Jl. Pendidikan Islam No. 99, Kecamatan Sejuk, Kota Harapan, 12345</span>
+                <MapPin className="text-primary-light mt-1 h-5 w-5 flex-shrink-0" />
+                <span className="text-zinc-400">Jl. Pendidikan Islam No. 99, Kecamatan Sejuk, Kota Harapan, 12345</span>
               </li>
-              <li className="flex items-center gap-3">
-                <Phone size={18} className="text-primary-500 flex-shrink-0" />
-                <span>(021) 555-0123</span>
+              <li className="flex items-start gap-3">
+                <Phone className="text-primary-light mt-1 h-5 w-5 flex-shrink-0" />
+                <span className="text-zinc-400">(021) 555-0123</span>
               </li>
-              <li className="flex items-center gap-3">
-                <Mail size={18} className="text-primary-500 flex-shrink-0" />
-                <span>info@albayan.sch.id</span>
+              <li className="flex items-start gap-3">
+                <Mail className="text-primary-light mt-1 h-5 w-5 flex-shrink-0" />
+                <span className="text-zinc-400">info@albayan.sch.id</span>
               </li>
             </ul>
           </div>
-
         </div>
-        
-        <div className="border-t border-slate-800 mt-12 pt-8 text-center text-sm text-slate-500">
-          <p>&copy; {new Date().getFullYear()} Khoiru Ummah Semarang. All rights reserved.</p>
+
+        <div className="mt-16 pt-8 border-t border-zinc-800 text-center text-zinc-500 text-sm">
+          <p>© {new Date().getFullYear()} Khoiru Ummah. All Rights Reserved.</p>
         </div>
       </div>
     </footer>

@@ -1,244 +1,371 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Book, Clock, CheckCircle, Calendar, GraduationCap, Brain, Languages } from 'lucide-react';
+import React, { useState } from 'react';
+import {
+  BookOpen,
+  Clock,
+  CheckCircle,
+  Calendar,
+  GraduationCap,
+  Brain,
+  Globe,
+  School,
+  Beaker,
+  Star,
+  MapPin,
+  Phone,
+  Mail,
+  Menu,
+  Image as ImageIcon,
+  MessageCircle,
+  LayoutGrid,
+  ChevronDown
+} from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../lib/utils';
 
 const Curriculum: React.FC = () => {
+  const [activeCurriculum, setActiveCurriculum] = useState<'sd' | 'smp' | 'sma' | null>('sd');
+
+  const toggleCurriculum = (id: 'sd' | 'smp' | 'sma') => {
+    setActiveCurriculum(prev => (prev === id ? null : id));
+  };
+
   return (
-    <div className="w-full bg-slate-50 pb-20">
+    <div className="w-full bg-background-light dark:bg-background-dark font-body text-slate-800 dark:text-slate-200">
+
       {/* Hero Section */}
-      <section className="relative h-[400px] flex items-center justify-center overflow-hidden bg-slate-900 text-white">
-        <div 
-          className="absolute inset-0 bg-cover bg-center opacity-40"
-          style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=2000&auto=format&fit=crop")' }}
-        ></div>
-        <div className="relative z-10 container mx-auto px-4 text-center">
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-serif font-bold mb-4"
-          >
-            Kurikulum Terpadu
-          </motion.h1>
-          <p className="text-lg text-slate-200 max-w-2xl mx-auto">
+      <header className="relative bg-primary-dark text-white py-32 px-4 md:px-12 overflow-hidden">
+        <div className="absolute inset-0 bg-black opacity-40 z-10"></div>
+        <img
+          alt="An open book on a wooden table, symbolizing learning"
+          className="absolute inset-0 w-full h-full object-cover"
+          src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=2000&auto=format&fit=crop"
+        />
+        <div className="relative z-20 text-center">
+          <h1 className="text-4xl md:text-6xl font-display font-bold mb-4">Kurikulum Terpadu</h1>
+          <p className="text-lg md:text-xl max-w-3xl mx-auto text-slate-200 font-light">
             Memadukan Kurikulum Nasional (Merdeka) dengan Kurikulum Khas Pesantren (Tahfidz & Diniyah) untuk mencetak generasi ulul albab.
           </p>
         </div>
-      </section>
+      </header>
 
-      {/* Section 1 - Alur Belajar SD Tahfidz */}
-      <section className="py-16 container mx-auto px-4">
-        <div className="flex flex-col md:flex-row gap-12 items-start">
-          <div className="w-full md:w-1/3">
-            <div className="sticky top-24 p-6 bg-white rounded-2xl shadow-lg border-l-4 border-primary-500">
-              <h3 className="text-2xl font-serif font-bold text-primary-800 mb-4 flex items-center gap-2">
-                <Book className="w-6 h-6" /> SD Tahfidz
-              </h3>
-              <p className="text-slate-600 mb-6 text-sm leading-relaxed">
+      <div className="py-16 md:py-24 px-4 md:px-12 container mx-auto">
+
+        {/* Section 1: SD Tahfidz & Jadwal */}
+        <section className="mb-24">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+
+            {/* SD Sidebar Info */}
+            <div className="lg:col-span-1 bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-md border-l-4 border-primary-light">
+              <div className="flex items-center mb-4">
+                <BookOpen className="text-primary-dark text-3xl mr-3" />
+                <h3 className="text-2xl font-display font-bold text-primary-dark dark:text-primary-light">SD Tahfidz</h3>
+              </div>
+              <p className="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
                 Program pendidikan dasar yang mengutamakan penanaman adab, bacaan Al-Qur'an yang fasih (tahsin), dan dasar-dasar akademik yang kuat.
               </p>
               <div className="space-y-4">
-                <div className="flex items-center gap-3 text-sm font-medium text-slate-700 bg-slate-50 p-3 rounded-lg">
-                  <Clock className="w-5 h-5 text-primary-500" />
-                  <span>07.00 - 15.30 WIB (Fullday)</span>
+                <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl flex items-center">
+                  <Clock className="text-primary-600 mr-3 h-5 w-5" />
+                  <span className="text-sm font-medium">07.00 – 15.30 WIB (Fullday)</span>
                 </div>
-                <div className="flex items-center gap-3 text-sm font-medium text-slate-700 bg-slate-50 p-3 rounded-lg">
-                  <CheckCircle className="w-5 h-5 text-primary-500" />
-                  <span>Target Hafalan: 3 Juz (30, 29, 28)</span>
+                <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl flex items-center">
+                  <CheckCircle className="text-primary-600 mr-3 h-5 w-5" />
+                  <span className="text-sm font-medium">Target Hafalan: 3 Juz (30, 29, 28)</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Jadwal Harian */}
+            <div className="lg:col-span-2">
+              <h2 className="text-3xl font-display font-bold text-slate-800 dark:text-slate-100 mb-8 text-center lg:text-left">Jadwal Harian Siswa</h2>
+              <div className="relative pl-4 md:pl-12">
+                <div className="absolute left-2 md:left-6 top-2 bottom-2 w-0.5 bg-slate-300 dark:bg-slate-700"></div>
+                <div className="space-y-8">
+                  {[
+                    { time: '07.00 – 07.30', title: 'Sholat Dhuha & Murojaah Pagi' },
+                    { time: '07.30 – 09.30', title: 'Tahfidz & Tahsin Al-Qur\'an' },
+                    { time: '09.30 – 10.00', title: 'Istirahat & Snack Pagi' },
+                    { time: '10.00 – 12.00', title: 'Pembelajaran Akademik (Tematik/Mapel)' },
+                    { time: '12.00 – 13.00', title: 'Sholat Dzuhur Berjamaah & Makan Siang' },
+                    { time: '13.00 – 15.00', title: 'Lanjutan Pembelajaran Akademik' },
+                    { time: '15.00 – 15.30', title: 'Sholat Ashar & Persiapan Pulang' },
+                  ].map((item, idx) => (
+                    <div key={idx} className="relative flex items-center group">
+                      <div className="absolute left-0 -translate-x-1/2 md:-translate-x-1/2 bg-primary-light text-primary-dark w-8 h-8 md:w-12 md:h-12 rounded-full flex items-center justify-center z-10 shadow-sm group-hover:scale-110 transition-transform">
+                        <Clock className="w-4 h-4 md:w-6 md:h-6" />
+                      </div>
+                      <div className="ml-6 md:ml-8 bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm flex-1 border border-slate-100 dark:border-slate-800 hover:border-primary-light/50 transition-colors">
+                        <p className="font-semibold text-slate-800 dark:text-slate-100">{item.title}</p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400 font-mono">{item.time}</p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
           </div>
-          <div className="w-full md:w-2/3">
-            <h4 className="text-xl font-bold text-slate-800 mb-6">Jadwal Harian Siswa</h4>
-            <div className="space-y-4 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-300 before:to-transparent">
+        </section>
+
+        {/* Section 2: Rutinitas Pondok */}
+        <section className="mb-24">
+          <h2 className="text-3xl font-display font-bold text-slate-800 dark:text-slate-100 mb-12 text-center">Rutinitas Harian Santriwati</h2>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+
+            {/* Column 1 */}
+            <div className="lg:col-span-1 space-y-4">
               {[
-                { time: '07.00 - 07.30', activity: 'Sholat Dhuha & Murojaah Pagi' },
-                { time: '07.30 - 09.30', activity: 'Tahfidz & Tahsin Al-Qur\'an' },
-                { time: '09.30 - 10.00', activity: 'Istirahat & Snack Pagi' },
-                { time: '10.00 - 12.00', activity: 'Pembelajaran Akademik (Tematik/Mapel)' },
-                { time: '12.00 - 13.00', activity: 'Sholat Dzuhur Berjamaah & Makan Siang' },
-                { time: '13.00 - 15.00', activity: 'Lanjutan Pembelajaran Akademik' },
-                { time: '15.00 - 15.30', activity: 'Sholat Ashar & Persiapan Pulang' },
+                { time: '03.30 – 05.00', title: 'Qiyamul Lail & Sholat Subuh' },
+                { time: '06.30 – 07.15', title: 'Persiapan Sekolah & Sarapan' },
+                { time: '12.00 – 13.00', title: 'Ishoma Siang' },
+                { time: '15.30 – 17.00', title: 'Ekstrakurikuler / Mandiri' },
+                { time: '19.30 – 20.30', title: 'Makan Malam & Sholat Isya' },
               ].map((item, idx) => (
-                <div key={idx} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                  <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-slate-300 group-[.is-active]:bg-primary-500 text-slate-500 group-[.is-active]:text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
-                    <Clock className="w-5 h-5" />
-                  </div>
-                  <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                    <div className="flex items-center justify-between space-x-2 mb-1">
-                      <div className="font-bold text-slate-900">{item.activity}</div>
-                    </div>
-                    <div className="text-slate-500 text-xs font-mono">{item.time}</div>
-                  </div>
+                <div key={idx} className="bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border-l-4 border-amber-400">
+                  <p className="text-sm text-amber-600 dark:text-amber-400 font-bold font-mono">{item.time}</p>
+                  <p className="font-semibold text-lg text-slate-800 dark:text-slate-100">{item.title}</p>
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Section 2 - Alur Belajar SMP/SMA Pondok Putri */}
-      <section className="py-16 bg-white border-y border-slate-200">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row-reverse gap-12 items-start">
-            <div className="w-full md:w-1/3">
-              <div className="sticky top-24 p-6 bg-slate-50 rounded-2xl shadow-lg border-l-4 border-secondary-500">
-                <h3 className="text-2xl font-serif font-bold text-secondary-800 mb-4 flex items-center gap-2">
-                  <GraduationCap className="w-6 h-6" /> SMP/SMA Pondok
-                </h3>
-                <p className="text-slate-600 mb-6 text-sm leading-relaxed">
-                  Pendidikan berbasis asrama yang intensif, memadukan kurikulum dinas, kepesantrenan, dan pembinaan karakter muslimah sejati.
-                </p>
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3 text-sm font-medium text-slate-700 bg-white p-3 rounded-lg border border-slate-200">
-                    <Calendar className="w-5 h-5 text-secondary-500" />
-                    <span>24 Jam (Boarding School)</span>
-                  </div>
-                  <div className="flex items-center gap-3 text-sm font-medium text-slate-700 bg-white p-3 rounded-lg border border-slate-200">
-                    <CheckCircle className="w-5 h-5 text-secondary-500" />
-                    <span>Target Hafalan: 30 Juz (Takhassus)</span>
-                  </div>
+            {/* Column 2 */}
+            <div className="lg:col-span-1 space-y-4">
+              {[
+                { time: '05.00 – 06.30', title: 'Halaqah Tahfidz Pagi' },
+                { time: '07.15 – 12.00', title: 'Sekolah Formal (KBM)' },
+                { time: '13.00 – 15.00', title: 'Pelajaran Diniyah / Kepondokan' },
+                { time: '18.00 – 19.30', title: 'Sholat Maghrib & Murojaah' },
+                { time: '20.30 – 21.30', title: 'Belajar Mandiri (Muqobalah)' },
+              ].map((item, idx) => (
+                <div key={idx} className="bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border-l-4 border-amber-400">
+                  <p className="text-sm text-amber-600 dark:text-amber-400 font-bold font-mono">{item.time}</p>
+                  <p className="font-semibold text-lg text-slate-800 dark:text-slate-100">{item.title}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Column 3: Info Pondok */}
+            <div className="lg:col-span-1 bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-md border-l-4 border-amber-400">
+              <div className="flex items-center mb-4">
+                <School className="text-amber-500 text-3xl mr-3" />
+                <h3 className="text-2xl font-display font-bold text-amber-600 dark:text-amber-400">SMP/SMA Pondok</h3>
+              </div>
+              <p className="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+                Pendidikan berbasis asrama yang intensif, memadukan kurikulum dinas, kepesantrenan, dan pembinaan karakter muslimah sejati.
+              </p>
+              <div className="space-y-4">
+                <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl flex items-center">
+                  <Calendar className="text-amber-500 mr-3 h-5 w-5" />
+                  <span className="text-sm font-medium">24 Jam (Boarding School)</span>
+                </div>
+                <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl flex items-center">
+                  <CheckCircle className="text-amber-500 mr-3 h-5 w-5" />
+                  <span className="text-sm font-medium">Target Hafalan: 30 Juz (Takhassus)</span>
                 </div>
               </div>
             </div>
-            <div className="w-full md:w-2/3">
-              <h4 className="text-xl font-bold text-slate-800 mb-6">Rutinitas Harian Santriwati</h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {[
-                  { time: '03.30 - 05.00', activity: 'Qiyamul Lail & Sholat Subuh' },
-                  { time: '05.00 - 06.30', activity: 'Halaqah Tahfidz Pagi' },
-                  { time: '06.30 - 07.15', activity: 'Persiapan Sekolah & Sarapan' },
-                  { time: '07.15 - 12.00', activity: 'Sekolah Formal (KBM)' },
-                  { time: '12.00 - 13.00', activity: 'Ishoma Siang' },
-                  { time: '13.00 - 15.00', activity: 'Pelajaran Diniyah / Kepondokan' },
-                  { time: '15.30 - 17.00', activity: 'Ekstrakurikuler / Mandiri' },
-                  { time: '18.00 - 19.30', activity: 'Sholat Maghrib & Murojaah' },
-                  { time: '19.30 - 20.30', activity: 'Makan Malam & Sholat Isya' },
-                  { time: '20.30 - 21.30', activity: 'Belajar Mandiri (Muqobalah)' },
-                ].map((item, idx) => (
-                  <div key={idx} className="bg-slate-50 p-4 rounded-lg border border-slate-100 hover:border-secondary-300 transition-colors">
-                    <span className="block text-xs font-bold text-secondary-600 mb-1">{item.time}</span>
-                    <span className="text-slate-800 font-medium">{item.activity}</span>
+
+          </div>
+        </section>
+
+        {/* Section 3: Komposisi Kurikulum (Accordion) */}
+        <section className="mb-24">
+          <h2 className="text-3xl font-display font-bold text-slate-800 dark:text-slate-100 mb-12 text-center">Komposisi Kurikulum</h2>
+          <div className="max-w-4xl mx-auto space-y-4">
+
+            {/* SD Accordion */}
+            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-100 dark:border-slate-800 overflow-hidden">
+              <button
+                onClick={() => toggleCurriculum('sd')}
+                className="w-full flex justify-between items-center p-6 text-left focus:outline-none hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
+              >
+                <div className="flex items-center">
+                  <div className="bg-primary-light/20 p-3 rounded-xl mr-4">
+                    <BookOpen className="text-primary-dark dark:text-primary-light h-6 w-6" />
                   </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 3 - Rincian Kurikulum */}
-      <section className="py-20 container mx-auto px-4">
-        <h2 className="text-3xl font-serif font-bold text-center text-slate-900 mb-12">Komposisi Kurikulum</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          
-          {/* SD Card */}
-          <div className="bg-white rounded-2xl shadow-xl overflow-hidden border-t-4 border-primary-500 hover:-translate-y-2 transition-transform">
-            <div className="p-6 bg-primary-50">
-              <h3 className="text-xl font-bold text-primary-900">Kurikulum SD</h3>
-              <p className="text-sm text-primary-700 mt-1">Fondasi Iman & Ilmu</p>
-            </div>
-            <div className="p-6 space-y-4">
-              <div>
-                <h4 className="font-bold text-slate-700 mb-2 flex items-center gap-2"><Brain className="w-4 h-4"/> Umum (Diknas)</h4>
-                <ul className="list-disc list-inside text-sm text-slate-600 ml-1 space-y-1">
-                  <li>Matematika, IPA, IPS</li>
-                  <li>Bahasa Indonesia</li>
-                  <li>PPKn</li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-bold text-slate-700 mb-2 flex items-center gap-2"><Book className="w-4 h-4"/> Diniyah</h4>
-                <ul className="list-disc list-inside text-sm text-slate-600 ml-1 space-y-1">
-                  <li>Tahfidz & Tahsin (Metode Umi)</li>
-                  <li>Aqidah Akhlak</li>
-                  <li>Fiqih Ibadah Dasar</li>
-                  <li>Sirah Nabawiyah</li>
-                  <li>Bahasa Arab Dasar</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          {/* SMP Card */}
-          <div className="bg-white rounded-2xl shadow-xl overflow-hidden border-t-4 border-secondary-500 hover:-translate-y-2 transition-transform">
-            <div className="p-6 bg-secondary-50">
-              <h3 className="text-xl font-bold text-secondary-900">Kurikulum SMP</h3>
-              <p className="text-sm text-secondary-700 mt-1">Pengembangan Diri</p>
-            </div>
-            <div className="p-6 space-y-4">
-              <div>
-                <h4 className="font-bold text-slate-700 mb-2 flex items-center gap-2"><Brain className="w-4 h-4"/> Umum (K13/Merdeka)</h4>
-                <ul className="list-disc list-inside text-sm text-slate-600 ml-1 space-y-1">
-                  <li>Matematika, IPA Terpadu</li>
-                  <li>Bahasa Inggris & Indonesia</li>
-                  <li>IPS Terpadu</li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-bold text-slate-700 mb-2 flex items-center gap-2"><Book className="w-4 h-4"/> Kepondokan</h4>
-                <ul className="list-disc list-inside text-sm text-slate-600 ml-1 space-y-1">
-                  <li>Tahfidz Intensif</li>
-                  <li>Bahasa Arab (Nahwu Shorof)</li>
-                  <li>Hadits Arba'in</li>
-                  <li>Fiqih Wanita</li>
-                  <li>Mutholaah</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          {/* SMA Card */}
-          <div className="bg-white rounded-2xl shadow-xl overflow-hidden border-t-4 border-slate-700 hover:-translate-y-2 transition-transform">
-            <div className="p-6 bg-slate-100">
-              <h3 className="text-xl font-bold text-slate-900">Kurikulum SMA</h3>
-              <p className="text-sm text-slate-600 mt-1">Persiapan Perguruan Tinggi</p>
-            </div>
-            <div className="p-6 space-y-4">
-              <div>
-                <h4 className="font-bold text-slate-700 mb-2 flex items-center gap-2"><Brain className="w-4 h-4"/> Peminatan</h4>
-                <ul className="list-disc list-inside text-sm text-slate-600 ml-1 space-y-1">
-                  <li>MIPA (Matematika, Fisika, Kimia, Biologi)</li>
-                  <li>IPS (Ekonomi, Sosiologi, Geografi)</li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-bold text-slate-700 mb-2 flex items-center gap-2"><Languages className="w-4 h-4"/> Takhassus</h4>
-                <ul className="list-disc list-inside text-sm text-slate-600 ml-1 space-y-1">
-                  <li>Sanad Tahfidz</li>
-                  <li>Ulumul Syar'i (Tafsir, Balaghah)</li>
-                  <li>Persiapan Timur Tengah / PTN</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* Section 4 - Card Image KBM */}
-      <section className="py-16 bg-slate-900 text-white">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-serif font-bold text-center mb-10">Suasana Belajar</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              { title: "Halaqah Tahfidz", img: "https://images.unsplash.com/photo-1594247296568-7c8702c2dbb5?q=80&w=600&auto=format&fit=crop" },
-              { title: "Kelas Interaktif", img: "https://images.unsplash.com/photo-1427504746696-ea5abd71a309?q=80&w=600&auto=format&fit=crop" },
-              { title: "Laboratorium Sains", img: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=600&auto=format&fit=crop" },
-              { title: "Mutholaah Malam", img: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=600&auto=format&fit=crop" },
-            ].map((item, idx) => (
-              <div key={idx} className="group relative h-64 rounded-xl overflow-hidden cursor-pointer">
-                <img src={item.img} alt={item.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-90"></div>
-                <div className="absolute bottom-4 left-4">
-                  <h3 className="text-lg font-bold">{item.title}</h3>
+                  <div>
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white">Kurikulum SD</h3>
+                    <p className="text-sm text-slate-500 dark:text-slate-400">Fondasi Iman & Ilmu</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+                <div className={cn("bg-primary-light/30 text-primary-dark p-2 rounded-full transition-transform duration-300", activeCurriculum === 'sd' ? "rotate-180" : "")}>
+                  <ChevronDown size={20} />
+                </div>
+              </button>
+
+              <AnimatePresence>
+                {activeCurriculum === 'sd' && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="p-6 pt-0 border-t border-slate-100 dark:border-slate-800">
+                      <div className="grid md:grid-cols-2 gap-8 mt-6">
+                        <div>
+                          <h4 className="font-semibold mb-2 flex items-center text-sm uppercase tracking-wider text-primary-600 dark:text-primary-400"><Globe className="mr-2 h-4 w-4" /> Umum (Diknas)</h4>
+                          <ul className="list-disc list-inside ml-1 space-y-1 text-sm text-slate-600 dark:text-slate-400">
+                            <li>Matematika, IPA, IPS</li>
+                            <li>Bahasa Indonesia</li>
+                            <li>PPKn</li>
+                          </ul>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold mb-2 flex items-center text-sm uppercase tracking-wider text-primary-600 dark:text-primary-400"><BookOpen className="mr-2 h-4 w-4" /> Diniyah</h4>
+                          <ul className="list-disc list-inside ml-1 space-y-1 text-sm text-slate-600 dark:text-slate-400">
+                            <li>Tahfidz & Tahsin (Metode Umi)</li>
+                            <li>Aqidah Akhlak</li>
+                            <li>Fiqih Ibadah Dasar</li>
+                            <li>Sirah Nabawiyah</li>
+                            <li>Bahasa Arab Dasar</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* SMP Accordion */}
+            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-100 dark:border-slate-800 overflow-hidden">
+              <button
+                onClick={() => toggleCurriculum('smp')}
+                className="w-full flex justify-between items-center p-6 text-left focus:outline-none hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
+              >
+                <div className="flex items-center">
+                  <div className="bg-amber-100 dark:bg-amber-900/30 p-3 rounded-xl mr-4">
+                    <School className="text-amber-600 dark:text-amber-400 h-6 w-6" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white">Kurikulum SMP</h3>
+                    <p className="text-sm text-slate-500 dark:text-slate-400">Pengembangan Diri</p>
+                  </div>
+                </div>
+                <div className={cn("bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 p-2 rounded-full transition-transform duration-300", activeCurriculum === 'smp' ? "rotate-180" : "")}>
+                  <ChevronDown size={20} />
+                </div>
+              </button>
+
+              <AnimatePresence>
+                {activeCurriculum === 'smp' && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="p-6 pt-0 border-t border-slate-100 dark:border-slate-800">
+                      <div className="grid md:grid-cols-2 gap-8 mt-6">
+                        <div>
+                          <h4 className="font-semibold mb-2 flex items-center text-sm uppercase tracking-wider text-amber-600 dark:text-amber-400"><Globe className="mr-2 h-4 w-4" /> Umum (K13/Merdeka)</h4>
+                          <ul className="list-disc list-inside ml-1 space-y-1 text-sm text-slate-600 dark:text-slate-400">
+                            <li>Matematika, IPA Terpadu</li>
+                            <li>Bahasa Inggris & Indonesia</li>
+                            <li>IPS Terpadu</li>
+                          </ul>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold mb-2 flex items-center text-sm uppercase tracking-wider text-amber-600 dark:text-amber-400"><School className="mr-2 h-4 w-4" /> Kepondokan</h4>
+                          <ul className="list-disc list-inside ml-1 space-y-1 text-sm text-slate-600 dark:text-slate-400">
+                            <li>Tahfidz Intensif</li>
+                            <li>Bahasa Arab (Nahwu Shorof)</li>
+                            <li>Hadits Arba'in</li>
+                            <li>Fiqih Wanita</li>
+                            <li>Mutholaah</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* SMA Accordion */}
+            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-100 dark:border-slate-800 overflow-hidden">
+              <button
+                onClick={() => toggleCurriculum('sma')}
+                className="w-full flex justify-between items-center p-6 text-left focus:outline-none hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
+              >
+                <div className="flex items-center">
+                  <div className="bg-primary-dark/10 p-3 rounded-xl mr-4">
+                    <GraduationCap className="text-primary-dark dark:text-primary-light h-6 w-6" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white">Kurikulum SMA</h3>
+                    <p className="text-sm text-slate-500 dark:text-slate-400">Persiapan Perguruan Tinggi</p>
+                  </div>
+                </div>
+                <div className={cn("bg-primary-dark/10 text-primary-dark dark:text-primary-light p-2 rounded-full transition-transform duration-300", activeCurriculum === 'sma' ? "rotate-180" : "")}>
+                  <ChevronDown size={20} />
+                </div>
+              </button>
+
+              <AnimatePresence>
+                {activeCurriculum === 'sma' && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="p-6 pt-0 border-t border-slate-100 dark:border-slate-800">
+                      <div className="grid md:grid-cols-2 gap-8 mt-6">
+                        <div>
+                          <h4 className="font-semibold mb-2 flex items-center text-sm uppercase tracking-wider text-primary-dark dark:text-primary-light"><Beaker className="mr-2 h-4 w-4" /> Peminatan</h4>
+                          <ul className="list-disc list-inside ml-1 space-y-1 text-sm text-slate-600 dark:text-slate-400">
+                            <li>MIPA (Matematika, Fisika, Kimia, Biologi)</li>
+                            <li>IPS (Ekonomi, Sosiologi, Geografi)</li>
+                          </ul>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold mb-2 flex items-center text-sm uppercase tracking-wider text-primary-dark dark:text-primary-light"><Star className="mr-2 h-4 w-4" /> Takhassus</h4>
+                          <ul className="list-disc list-inside ml-1 space-y-1 text-sm text-slate-600 dark:text-slate-400">
+                            <li>Sanad Tahfidz</li>
+                            <li>Ulumul Syar'i (Tafsir, Balaghah)</li>
+                            <li>Persiapan Timur Tengah / PTN</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
           </div>
+        </section>
+
+      </div>
+
+      {/* Section 4: Suasana Belajar */}
+      <section className="bg-primary-dark py-24 px-4 md:px-12">
+        <h2 className="text-4xl font-display font-bold text-white mb-12 text-center">Suasana Belajar</h2>
+        <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {[
+            { title: "Halaqah Tahfidz", img: "https://images.unsplash.com/photo-1594247296568-7c8702c2dbb5?q=80&w=600&auto=format&fit=crop" },
+            { title: "Kelas Interaktif", img: "https://images.unsplash.com/photo-1427504746696-ea5abd71a309?q=80&w=600&auto=format&fit=crop" },
+            { title: "Laboratorium Sains", img: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=600&auto=format&fit=crop" },
+            { title: "Mutholaah Malam", img: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=600&auto=format&fit=crop" },
+          ].map((item, idx) => (
+            <div key={idx} className="relative rounded-2xl overflow-hidden group h-80 shadow-lg cursor-pointer">
+              <img
+                alt={item.title}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                src={item.img}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex items-end p-6">
+                <h3 className="text-white text-xl font-semibold font-display">{item.title}</h3>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
+
     </div>
   );
 };

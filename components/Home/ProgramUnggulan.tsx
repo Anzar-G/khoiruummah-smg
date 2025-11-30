@@ -1,91 +1,55 @@
 import React from 'react';
-import { BookOpen, BookMarked, HeartHandshake, Lightbulb, Languages, Briefcase } from 'lucide-react';
-import { GetStartedButton } from '../ui/get-started-button';
+import { BookOpen, School, Castle } from 'lucide-react';
 
 interface ProgramUnggulanProps {
   onViewPrograms?: () => void;
 }
 
 const ProgramUnggulan: React.FC<ProgramUnggulanProps> = ({ onViewPrograms }) => {
-  const programs = [
-    {
-      icon: <BookOpen className="w-7 h-7" />,
-      title: 'Tahsin & Tahfidz Al-Qur\'an',
-      desc: 'Perbaikan bacaan (tahsin) dan hafalan bertahap dengan metode talaqqi, murajaah, dan tasmi.',
-      detail: 'Menggunakan metode yang mudah diikuti anak, dengan target hafalan jelas di setiap jenjang dan sertifikasi hafalan bagi yang memenuhi syarat.',
-    },
-    {
-      icon: <HeartHandshake className="w-7 h-7" />,
-      title: 'Mentoring Adab & Akhlak',
-      desc: 'Pendampingan karakter harian oleh guru dan ustadzah pembina.',
-      detail: 'Pembiasaan adab Rasulullah dalam berpakaian, berbicara, dan berinteraksi, disertai evaluasi sikap yang santun dan solutif.',
-    },
-    {
-      icon: <Lightbulb className="w-7 h-7" />,
-      title: 'Kelas Olimpiade & Akademik',
-      desc: 'Pengayaan khusus bagi siswa yang berminat mengikuti kompetisi akademik.',
-      detail: 'Pendalaman materi Matematika, Sains, dan Bahasa, serta bimbingan untuk OSN dan persiapan masuk perguruan tinggi (untuk SMA).',
-    },
-    {
-      icon: <Languages className="w-7 h-7" />,
-      title: 'Bahasa Arab & Inggris',
-      desc: 'Penguatan bahasa sebagai bekal studi lanjutan dan dakwah.',
-      detail: 'Kelas percakapan, mufrodat harian, dan kegiatan tematik dengan target santri berani berbicara dan memahami teks sederhana.',
-    },
-    {
-      icon: <Briefcase className="w-7 h-7" />,
-      title: 'Life Skills & Entrepreneur',
-      desc: 'Keterampilan hidup mandiri serta pengenalan kewirausahaan.',
-      detail: 'Praktik mengelola waktu, kerapian kamar, memasak sederhana, hingga proyek kecil kewirausahaan yang terarah.',
-    },
-    {
-      icon: <BookMarked className="w-7 h-7" />,
-      title: 'Kajian Keislaman Intensif',
-      desc: 'Pendalaman ilmu agama yang membentuk pondasi pemahaman syar\'i.',
-      detail: 'Mencakup fiqih ibadah, sirah Nabawiyah, tafsir surat-surat pilihan, dan hadits-hadits adab.',
-    },
-  ];
-
   return (
-    <section className="py-20 bg-slate-50" id="program-unggulan">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-        <div className="text-center mb-14 max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 mb-3">Program Unggulan Khoiru Ummah</h2>
-          <p className="text-slate-600 text-sm md:text-[15px]">
-            Rangkaian program yang menjadi ciri khas Khoiru Ummah dalam membina hafalan, karakter, dan kesiapan akademik santri.
+    <section className="py-16 md:py-24 bg-zinc-50 dark:bg-zinc-900/50" id="program">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-3xl mx-auto">
+          <span className="text-primary-dark dark:text-primary-light font-semibold font-body">Program Unggulan</span>
+          <h2 className="mt-2 text-3xl md:text-4xl font-display font-bold text-zinc-900 dark:text-white">Kurikulum Holistik untuk Generasi Terbaik</h2>
+          <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400 font-body">
+            Kurikulum kami dirancang untuk mencetak generasi terbaik di bidang Tahfidz, akademik, dan karakter islami yang kuat.
           </p>
-          <div className="w-20 h-1 bg-secondary-500 mx-auto mt-5 rounded-full" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
-          {programs.map((program, index) => (
-            <div
-              key={index}
-              className="bg-white border border-slate-200 rounded-2xl p-6 md:p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col gap-3"
-            >
-              <div className="w-11 h-11 rounded-xl bg-primary-50 text-primary-700 flex items-center justify-center mb-1">
-                {program.icon}
-              </div>
-              <h3 className="text-lg md:text-xl font-semibold text-slate-900">{program.title}</h3>
-              <p className="text-sm md:text-[15px] text-slate-700 leading-relaxed">{program.desc}</p>
-              <p className="text-xs md:text-[13px] text-slate-500 leading-relaxed mt-1 flex-1">{program.detail}</p>
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* SD Tahfidz */}
+          <div className="bg-white dark:bg-zinc-800/80 p-8 rounded-2xl shadow-lg border border-transparent dark:border-zinc-700/50 hover:border-primary-light/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group">
+            <div className="bg-primary-light h-14 w-14 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <BookOpen className="text-primary-dark w-8 h-8" />
             </div>
-          ))}
-        </div>
+            <h3 className="text-xl font-display font-bold text-zinc-900 dark:text-white">SD Tahfidz</h3>
+            <p className="mt-2 text-zinc-600 dark:text-zinc-300 font-body leading-relaxed">
+              Program pendidikan dasar dengan fokus hafalan Al-Qur'an 3 Juz (28, 29, 30) dan dasar-dasar akademik yang kuat.
+            </p>
+          </div>
 
-        <div className="mt-6 flex flex-col items-center gap-2">
-          <p className="text-[11px] sm:text-xs text-slate-500 text-center">
-            Ingin melihat detail lengkap setiap program tahfidz, akademik, dan pembinaan karakter di Khoiru Ummah? Semua rangkuman kurikulum dapat kamu temukan pada halaman <span className="font-semibold">Kurikulum & Program</span>.
-          </p>
-          {onViewPrograms && (
-            <GetStartedButton
-              size="sm"
-              onClick={onViewPrograms}
-              className="mt-1 text-xs sm:text-[13px]"
-            >
-              Lihat semua program
-            </GetStartedButton>
-          )}
+          {/* SMP Boarding */}
+          <div className="bg-white dark:bg-zinc-800/80 p-8 rounded-2xl shadow-lg border border-transparent dark:border-zinc-700/50 hover:border-primary-light/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group">
+            <div className="bg-primary-light h-14 w-14 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <School className="text-primary-dark w-8 h-8" />
+            </div>
+            <h3 className="text-xl font-display font-bold text-zinc-900 dark:text-white">SMP Boarding School</h3>
+            <p className="mt-2 text-zinc-600 dark:text-zinc-300 font-body leading-relaxed">
+              Pendidikan menengah pertama berasrama dengan target hafalan 15 Juz, pendalaman ilmu syar'i, dan akademik.
+            </p>
+          </div>
+
+          {/* SMA Pondok */}
+          <div className="bg-white dark:bg-zinc-800/80 p-8 rounded-2xl shadow-lg border border-transparent dark:border-zinc-700/50 hover:border-primary-light/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group">
+            <div className="bg-primary-light h-14 w-14 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <Castle className="text-primary-dark w-8 h-8" />
+            </div>
+            <h3 className="text-xl font-display font-bold text-zinc-900 dark:text-white">SMA Pondok Putri</h3>
+            <p className="mt-2 text-zinc-600 dark:text-zinc-300 font-body leading-relaxed">
+              Program khusus putri dengan lingkungan yang kondusif untuk menghafal 30 Juz dan persiapan ke perguruan tinggi.
+            </p>
+          </div>
         </div>
       </div>
     </section>

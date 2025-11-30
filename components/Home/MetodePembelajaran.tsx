@@ -1,8 +1,11 @@
-import React from 'react';
-import { BookOpen, Users, Lightbulb, ShieldCheck } from 'lucide-react';
+import React, { useState } from 'react';
+import { BookOpen, Users, Lightbulb, ShieldCheck, ChevronDown } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { cn } from '../../lib/utils';
 
 const levelMethods = [
   {
+    id: 'sd',
     level: 'SD Tahfidz',
     description:
       'Fokus menanamkan kecintaan pada Al-Qur\'an dan belajar yang menyenangkan, dengan ritme yang sesuai usia anak-anak.',
@@ -32,6 +35,7 @@ const levelMethods = [
     ],
   },
   {
+    id: 'smp',
     level: 'SMP Pondok Putri',
     description:
       'Masa transisi remaja dengan penekanan pada pembinaan karakter, kemandirian, dan penguatan dasar akademik.',
@@ -61,6 +65,7 @@ const levelMethods = [
     ],
   },
   {
+    id: 'sma',
     level: 'SMA Pondok Putri',
     description:
       'Pembelajaran dipersiapkan untuk masa pasca sekolah: studi lanjut, dunia kerja, dan peran di masyarakat.',
@@ -92,61 +97,87 @@ const levelMethods = [
 ];
 
 const MetodePembelajaran: React.FC = () => {
+  const [activeLevel, setActiveLevel] = useState<string | null>('sd');
+
+  const toggleLevel = (id: string) => {
+    setActiveLevel(prev => (prev === id ? null : id));
+  };
+
   return (
-    <section className="py-16 bg-slate-50">
+    <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <p className="text-xs font-semibold tracking-widest text-primary-600 uppercase mb-2">
+          <p className="text-xs font-semibold tracking-widest text-primary-600 dark:text-primary-400 uppercase mb-2">
             Cara Kami Mengajar
           </p>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-3">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-3">
             Metode Pembelajaran di Khoiru Ummah
           </h2>
-          <p className="max-w-3xl mx-auto text-sm sm:text-base text-slate-600">
-            Kami memadukan pembelajaran Qur\'ani, akademik, dan pembinaan karakter dengan metode yang
+          <p className="max-w-3xl mx-auto text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            Kami memadukan pembelajaran Qur'ani, akademik, dan pembinaan karakter dengan metode yang
             hangat, terarah, dan menyenangkan, sehingga siswa merasa betah belajar setiap hari.
           </p>
         </div>
 
-        <div className="space-y-10">
+        <div className="space-y-6">
           {levelMethods.map((level) => (
-            <div key={level.level} className="bg-white/40 rounded-2xl p-5 sm:p-6 border border-slate-200/70">
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
+            <div key={level.id} className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+              <button
+                onClick={() => toggleLevel(level.id)}
+                className="w-full flex justify-between items-center p-6 text-left focus:outline-none hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
+              >
                 <div>
-                  <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white">
                     {level.level}
                   </h3>
-                  <p className="mt-1 text-sm text-slate-600 max-w-2xl">
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
                     {level.description}
                   </p>
                 </div>
-              </div>
+                <div className={cn("bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 p-2 rounded-full transition-transform duration-300", activeLevel === level.id ? "rotate-180" : "")}>
+                  <ChevronDown size={20} />
+                </div>
+              </button>
 
-              <div className="grid gap-4 md:grid-cols-2">
-                {level.methods.map((item) => (
-                  <div
-                    key={item.title}
-                    className="relative bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow duration-200"
+              <AnimatePresence>
+                {activeLevel === level.id && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="overflow-hidden"
                   >
-                    <div className="flex items-start gap-4">
-                      <div className="h-11 w-11 rounded-xl bg-primary-50 flex items-center justify-center text-primary-600 flex-shrink-0">
-                        <item.icon className="h-6 w-6" />
-                      </div>
-                      <div>
-                        <h4 className="text-sm sm:text-base font-semibold text-slate-900 mb-1">
-                          {item.title}
-                        </h4>
-                        <p className="text-xs sm:text-sm text-slate-600 mb-2">{item.description}</p>
-                        <ul className="space-y-1.5 text-xs sm:text-sm text-slate-600 list-disc list-inside">
-                          {item.details.map((point) => (
-                            <li key={point}>{point}</li>
-                          ))}
-                        </ul>
+                    <div className="p-6 pt-0 border-t border-slate-100 dark:border-slate-800">
+                      <div className="grid gap-4 md:grid-cols-2 mt-6">
+                        {level.methods.map((item) => (
+                          <div
+                            key={item.title}
+                            className="relative bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow duration-200"
+                          >
+                            <div className="flex items-start gap-4">
+                              <div className="h-11 w-11 rounded-xl bg-white dark:bg-slate-700 flex items-center justify-center text-primary-600 dark:text-primary-400 flex-shrink-0 shadow-sm">
+                                <item.icon className="h-6 w-6" />
+                              </div>
+                              <div>
+                                <h4 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white mb-1">
+                                  {item.title}
+                                </h4>
+                                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-2">{item.description}</p>
+                                <ul className="space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 list-disc list-inside">
+                                  {item.details.map((point) => (
+                                    <li key={point}>{point}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
                       </div>
                     </div>
-                  </div>
-                ))}
-              </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           ))}
         </div>
